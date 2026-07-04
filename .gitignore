@@ -1,5 +1,6 @@
 .DS_Store
 .vercel/
+.gh-config/
 work/
 outputs/
 node_modules/
