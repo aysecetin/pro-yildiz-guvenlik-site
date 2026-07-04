@@ -214,20 +214,6 @@ Site;
 
 cihazlarla tam uyumludur.
 
----
-
-# 🚀 Gelecekte Eklenebilecek Özellikler
-
-- Kullanıcı üyelik sistemi
-- Gerçek ödeme entegrasyonu
-- Kargo takip sistemi
-- E-posta bildirimleri
-- SMS doğrulama
-- Stok yönetimi
-- Kampanya sistemi
-- Kupon sistemi
-- Çoklu admin desteği
-- Dashboard istatistikleri
 
 ---
 
