@@ -116,8 +116,10 @@ def send_with_resend(*, recipient, subject, text_body, html_body, order_code):
         method="POST",
         headers={
             "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+            "Accept": "application/json",
             "Content-Type": "application/json",
             "Idempotency-Key": f"seller-order-{order_code}",
+            "User-Agent": "PRO-YILDIZ-Siparis-Bildirimi/1.0",
         },
     )
     try:
