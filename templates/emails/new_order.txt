@@ -1,0 +1,15 @@
+Yeni sipariş oluşturuldu.
+
+Sipariş kodu: {{ order.code }}
+Müşteri: {{ order.customer_name }}
+Telefon: {{ order.phone }}
+Adres: {{ order.address }}
+{% if order.note %}Not: {{ order.note }}{% endif %}
+
+Ürünler:
+{% for item in order.items.all %}- {{ item.product_name }} × {{ item.quantity }}: {{ item.line_total }} TL
+{% endfor %}
+Genel toplam: {{ order.grand_total }} TL
+Durum: {{ order.get_status_display }}
+
+Yönetim panelinden sipariş detayını kontrol edebilirsiniz.
