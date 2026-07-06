@@ -145,6 +145,10 @@ DEFAULT_FROM_EMAIL = os.getenv(
 ORDER_NOTIFICATION_EMAIL = os.getenv(
     "ORDER_NOTIFICATION_EMAIL", "proyildizyazilim@gmail.com"
 )
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+RESEND_FROM_EMAIL = os.getenv(
+    "RESEND_FROM_EMAIL", "PRO YILDIZ <onboarding@resend.dev>"
+)
 EMAIL_TIMEOUT = 10
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

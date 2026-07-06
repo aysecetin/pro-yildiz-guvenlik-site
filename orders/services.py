@@ -1,5 +1,8 @@
 from datetime import datetime
 from decimal import Decimal
+import json
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
@@ -69,9 +72,20 @@ def send_seller_order_email(order_id):
         subject = f"Yeni Sipariş: {order.code} — {order.grand_total:.2f} TL"
         text_body = render_to_string("emails/new_order.txt", {"order": order})
         html_body = render_to_string("emails/new_order.html", {"order": order})
-        message = EmailMultiAlternatives(subject, text_body, settings.DEFAULT_FROM_EMAIL, [recipient])
-        message.attach_alternative(html_body, "text/html")
-        message.send(fail_silently=False)
+        if settings.RESEND_API_KEY:
+            send_with_resend(
+                recipient=recipient,
+                subject=subject,
+                text_body=text_body,
+                html_body=html_body,
+                order_code=order.code,
+            )
+        else:
+            message = EmailMultiAlternatives(
+                subject, text_body, settings.DEFAULT_FROM_EMAIL, [recipient]
+            )
+            message.attach_alternative(html_body, "text/html")
+            message.send(fail_silently=False)
     except Exception as exc:
         log.attempts = 1
         log.status = NotificationLog.DeliveryStatus.FAILED
@@ -84,3 +98,32 @@ def send_seller_order_email(order_id):
     log.sent_at = timezone.now()
     log.save(update_fields=("attempts", "status", "sent_at"))
     return True
+
+
+def send_with_resend(*, recipient, subject, text_body, html_body, order_code):
+    payload = json.dumps(
+        {
+            "from": settings.RESEND_FROM_EMAIL,
+            "to": [recipient],
+            "subject": subject,
+            "text": text_body,
+            "html": html_body,
+        }
+    ).encode("utf-8")
+    request = Request(
+        "https://api.resend.com/emails",
+        data=payload,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+            "Content-Type": "application/json",
+            "Idempotency-Key": f"seller-order-{order_code}",
+        },
+    )
+    try:
+        with urlopen(request, timeout=settings.EMAIL_TIMEOUT) as response:
+            if response.status not in {200, 201}:
+                raise RuntimeError(f"Resend beklenmeyen yanıt verdi: {response.status}")
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:1000]
+        raise RuntimeError(f"Resend hatası ({exc.code}): {detail}") from exc
