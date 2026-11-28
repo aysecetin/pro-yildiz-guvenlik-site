@@ -4,6 +4,8 @@
 
 Client project from my internship at Pro Yıldız Yazılım (2026).
 
+**Live demo:** [pro-yildiz-guvenlik-site.vercel.app](https://pro-yildiz-guvenlik-site.vercel.app) (sample products and contact details; no real orders are taken)
+
 *[Türkçe açıklama aşağıda](#türkçe)*
 
 ![Home page](assets/readme/home.jpg)
@@ -60,6 +62,8 @@ Open `http://localhost:4173`.
 **Güvenlik sistemleri satan bir firma (kamera, kayıt cihazı, alarm setleri) için e-ticaret sitesi: sepet, havale/EFT ile ödeme, sipariş takibi ve yönetim paneli. Framework ve build adımı olmadan, saf JavaScript ile yazıldı.**
 
 Pro Yıldız Yazılım'daki stajımda yaptığım müşteri projesi (2026).
+
+**Canlı demo:** [pro-yildiz-guvenlik-site.vercel.app](https://pro-yildiz-guvenlik-site.vercel.app) (örnek ürünler ve iletişim bilgileri; gerçek sipariş alınmaz)
 
 ### Neler yapıyor
 
